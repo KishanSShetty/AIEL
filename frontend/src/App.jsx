@@ -1,19 +1,21 @@
 import React, { useEffect, useState } from 'react';
 import Dashboard from './components/Dashboard';
-import Classify from './components/Classify';
+import MriDetector from './components/MriDetector';
 import Predict from './components/Predict';
+import Classify from './components/Classify';
 import About from './components/About';
 import { api } from './api';
 
 const TABS = [
-  { id: 'dashboard', label: '📊 Overview', icon: '📊' },
-  { id: 'classify',  label: '🔬 Classify',  icon: '🔬' },
-  { id: 'predict',   label: '🩺 Predict',   icon: '🩺' },
-  { id: 'about',     label: '📖 About',     icon: '📖' },
+  { id: 'dashboard', label: '📊 Overview' },
+  { id: 'mri',       label: '🧠 MRI & Multimodal' },
+  { id: 'predict',   label: '🩺 Biomarkers' },
+  { id: 'classify',  label: '🔬 Experiments' },
+  { id: 'about',     label: '📖 About' },
 ];
 
 export default function App() {
-  const [tab, setTab] = useState('dashboard');
+  const [tab, setTab] = useState('mri');
   const [info, setInfo] = useState(null);
   const [connected, setConnected] = useState(null); // null=checking, true, false
 
@@ -28,10 +30,10 @@ export default function App() {
       <nav className="navbar">
         <div>
           <div className="navbar-brand">
-            🧠 Alzheimer's ML Classifier
+            🧠 Alzheimer's Multimodal Classifier
           </div>
           <div className="navbar-brand">
-            <span>Combining Empirical + Simulated Brain Features</span>
+            <span>MRI Vision Transformer + Empirical & Simulated Biomarkers</span>
           </div>
         </div>
 
@@ -44,7 +46,6 @@ export default function App() {
           ))}
         </div>
 
-        {/* Connection status */}
         <div style={{
           marginLeft: 'auto',
           display: 'flex', alignItems: 'center', gap: '0.4rem',
@@ -63,14 +64,15 @@ export default function App() {
       <main className="main">
         {connected === false && (
           <div className="alert alert-error" style={{ marginBottom: '1.5rem' }}>
-            ⚠️ <strong>Cannot reach backend API</strong> at <code>http://localhost:8000</code>.
-            Please start the backend: <code>uvicorn app:app --reload</code> from the <code>backend/</code> directory.
+            ⚠️ <strong>Cannot reach backend API</strong> at <code>{api.baseUrl}</code>.
+            Please start the backend from <code>backend/</code> using <code>uvicorn app:app --port 8000</code>.
           </div>
         )}
 
         {tab === 'dashboard' && <Dashboard info={info} />}
-        {tab === 'classify'  && <Classify />}
+        {tab === 'mri'       && <MriDetector info={info} />}
         {tab === 'predict'   && <Predict />}
+        {tab === 'classify'  && <Classify />}
         {tab === 'about'     && <About />}
       </main>
 
@@ -79,7 +81,7 @@ export default function App() {
         color: '#475569', fontSize: '0.75rem',
         borderTop: '1px solid #1e293b',
       }}>
-        Based on Triebkorn et al. (2022) · Brain Simulation Section, Charité Universitätsmedizin Berlin ·
+        Research demo only. Not a medical device. Not for diagnosis. · Based on Triebkorn et al. (2022) & OASIS ViT ·
         <a href="https://alz-journals.onlinelibrary.wiley.com/doi/full/10.1002/trc2.12303"
           target="_blank" rel="noreferrer"
           style={{ color: '#6366f1', marginLeft: '0.3rem' }}>

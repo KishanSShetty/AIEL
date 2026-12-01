@@ -53,7 +53,7 @@ export default function Dashboard({ info }) {
         <h2 className="section-title">📊 Dataset Overview</h2>
         <p className="section-sub">
           Synthetic dataset modeled on the Triebkorn et al. (2022) feature structure —
-          150 subjects × 3 classes with empirical + simulated brain features.
+          {info.n_subjects} subjects × 3 classes with empirical + simulated brain features.
         </p>
       </div>
 
@@ -149,13 +149,13 @@ export default function Dashboard({ info }) {
               {samples.map(s => (
                 <tr key={s.subject_id}>
                   <td>{s.subject_id}</td>
-                  <td><span className={`badge badge-${s.class}`}>{s.class}</span></td>
+                  <td><span className={`badge badge-${s.class_label}`}>{s.class_label}</span></td>
                   <td>{s.tau_mean}</td>
                   <td>{s.pet_mean}</td>
                   <td>{s.abeta_mean}</td>
                   <td>{s.volume_mean}</td>
                   <td>{s.freq_mean}</td>
-                  <td>{s.bifurc}</td>
+                  <td>{s.bifurcation}</td>
                 </tr>
               ))}
             </tbody>
